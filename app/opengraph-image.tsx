@@ -1,11 +1,10 @@
 import { ImageResponse } from 'next/server';
+import { OPEN_ORBIT_LOGO } from './open-orbit-home-image';
 
 export const runtime = 'edge';
-export const alt = 'Veylo Networks — Connect. Build. Grow.';
+export const alt = 'Open Orbit — Meet beyond your usual circle.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-
-const logo = 'https://veylonetworks2026.vercel.app/Veylo_Networks_White_Transparent.png';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -35,15 +34,13 @@ export default function OpenGraphImage() {
             background: 'linear-gradient(90deg, #0458ed, #00bff3)',
           }}
         />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <img
-            src={logo}
-            width={820}
-            height={282}
-            alt="Veylo Networks"
-            style={{ objectFit: 'contain' }}
-          />
-        </div>
+        <img
+          src={OPEN_ORBIT_LOGO}
+          alt="Open Orbit"
+          width={820}
+          height={273}
+          style={{ backgroundColor: '#f5f7ff', borderRadius: 28 }}
+        />
         <div
           style={{
             display: 'flex',
@@ -53,7 +50,7 @@ export default function OpenGraphImage() {
             marginTop: 12,
           }}
         >
-          Connect. Build. Grow.
+          Meet beyond your usual circle.
         </div>
         <div
           style={{

@@ -262,26 +262,26 @@ export default function VbnNewsroom({
   const visibleLower = moreVisible ? lowerStories : lowerStories.slice(0, 14);
 
   return (
-    <section className="vbnNewsroom" aria-label="Veylo Business News">
+    <section className="vbnNewsroom" aria-label="Open Orbit Business News">
       <div className="vbnReferenceMobile">
-        <div className="vbnRefTop"><div className="vbnRefIdentity"><span className="vbnRefLogo">V<span>.</span></span><div><strong>VEYLO <em>BUSINESS NEWS</em></strong><small>THE FOUNDER&apos;S EDGE</small></div></div><button aria-label="Refresh news" type="button" onClick={onRefresh} disabled={loading}>↻</button></div>
-        <div className="vbnRefBanner"><div className="vbnRefHalo" aria-hidden="true">◎</div><span className="vbnRefOverline">◉ LIVE GLOBAL BRIEFING</span><h2>Know what&apos;s next<span>.</span></h2><p>Ideas. Markets. Opportunities.<br/>Everything moving business forward.</p><div className="vbnRefBannerBottom"><span>VBN / 01</span><span>GLOBAL COVERAGE <VbnExternalArrow /></span></div></div>
+        <div className="vbnRefTop"><div className="vbnRefIdentity"><span className="vbnRefLogo">O<span>.</span></span><div><strong>OPEN ORBIT <em>BUSINESS NEWS</em></strong><small>THE FOUNDER&apos;S EDGE</small></div></div><button aria-label="Refresh news" type="button" onClick={onRefresh} disabled={loading}>↻</button></div>
+        <div className="vbnRefBanner"><div className="vbnRefHalo" aria-hidden="true">◎</div><span className="vbnRefOverline">◉ LIVE GLOBAL BRIEFING</span><h2>Know what&apos;s next<span>.</span></h2><p>Ideas. Markets. Opportunities.<br/>Everything moving business forward.</p><div className="vbnRefBannerBottom"><span>BUSINESS NEWS</span><span>GLOBAL COVERAGE <VbnExternalArrow /></span></div></div>
         <div className="vbnRefTopicRail" aria-label="News categories">{TOPICS.map(topic=><button type="button" key={topic} className={activeTopic===topic?'selected':''} onClick={()=>{setActiveTopic(topic);setSearch('');setMoreVisible(false)}}>{topic}</button>)}</div>
         <div className="vbnRefSectionTitle"><div><small>YOUR DAILY BRIEFING</small><h3>Top Stories <VbnExternalArrow /></h3></div><button type="button" onClick={onRefresh} disabled={loading}>{loading?'Updating':'Refresh ↻'}</button></div>
         {message&&<p className="vbnRefNotice" role="status">{message}</p>}
-        {lead?<StoryLink article={lead} className="vbnRefFeature">{lead.imageUrl?<img src={lead.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>:<div className="vbnRefPlaceholder">VBN</div>}<div className="vbnRefFeatureShade"/><div className="vbnRefFeatureBody"><span className="vbnRefCategory">● {lead.category||'BUSINESS'} / FEATURED</span><h3>{lead.title}</h3><PublisherMeta article={lead}/></div></StoryLink>:<div className="vbnRefEmpty">{loading?'Loading your briefing…':'No headlines available. Try another category or refresh.'}</div>}
-        {secondary.length>0&&<div className="vbnRefSmallStories">{secondary.map(article=><StoryLink article={article} key={article.id} className="vbnRefSmallStory">{article.imageUrl?<img src={article.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>:<span className="vbnRefSmallFallback">VBN</span>}<div><small>{article.category||'BUSINESS'}</small><strong>{article.title}</strong><PublisherMeta article={article}/></div></StoryLink>)}</div>}
+        {lead?<StoryLink article={lead} className="vbnRefFeature">{lead.imageUrl?<img src={lead.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>:<div className="vbnRefPlaceholder">NEWS</div>}<div className="vbnRefFeatureShade"/><div className="vbnRefFeatureBody"><span className="vbnRefCategory">● {lead.category||'BUSINESS'} / FEATURED</span><h3>{lead.title}</h3><PublisherMeta article={lead}/></div></StoryLink>:<div className="vbnRefEmpty">{loading?'Loading your briefing…':'No headlines available. Try another category or refresh.'}</div>}
+        {secondary.length>0&&<div className="vbnRefSmallStories">{secondary.map(article=><StoryLink article={article} key={article.id} className="vbnRefSmallStory">{article.imageUrl?<img src={article.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>:<span className="vbnRefSmallFallback">NEWS</span>}<div><small>{article.category||'BUSINESS'}</small><strong>{article.title}</strong><PublisherMeta article={article}/></div></StoryLink>)}</div>}
         <div className="vbnRefSectionTitle vbnRefLatestTitle"><div><small>THE WORLD IN MOTION</small><h3>Latest News <VbnExternalArrow /></h3></div></div>
         <div className="vbnRefLatest">{[...latest,...deskPool].slice(0,moreVisible?30:8).map(article=><StoryLink article={article} key={article.id} className="vbnRefLatestRow"><div><small>{article.category||'NEWS'} · {relativeDate(article.publishedAt)}</small><strong>{article.title}</strong><span>{article.source} <VbnExternalArrow /></span></div>{article.imageUrl&&<img src={article.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>}</StoryLink>)}</div>
         {filtered.length>11&&!moreVisible&&<button className="vbnRefMore" type="button" onClick={()=>setMoreVisible(true)}>EXPLORE MORE STORIES ↓</button>}
-        <div className="vbnRefFooter">VEYLO BUSINESS NEWS <span>NETWORKING · NEWS · PROGRESSION · VISION</span></div>
+        <div className="vbnRefFooter">OPEN ORBIT BUSINESS NEWS <span>NETWORKING · NEWS · PROGRESSION · VISION</span></div>
       </div>
       <header className="vbnNewsroomHeader">
         <div className="vbnNewsroomBrand">
-          <div className="vbnMastheadMark">VBN<span className="vbnMarkPeriod">.</span></div>
-          <span className="vbnMobileBrandText">Veylo Business News</span>
+          <div className="vbnMastheadMark">NEWS<span className="vbnMarkPeriod">.</span></div>
+          <span className="vbnMobileBrandText">Open Orbit Business News</span>
           <div>
-            <span className="vbnKicker">VEYLO NETWORKS / NEWSROOM</span>
+            <span className="vbnKicker">OPEN ORBIT / NEWSROOM</span>
             <h1>{activeTopic === 'Startups' ? 'The founder’s briefing.' : 'Business. Markets. The World.'}</h1>
             <p>{activeTopic === 'Startups' ? 'Ideas, founders, funding rounds and the next generation of businesses.' : 'Your briefing on global business, technology and the stories shaping our world.'}</p>
           </div>
@@ -295,7 +295,7 @@ export default function VbnNewsroom({
         </div>
       </header>
 
-      <div className="vbnMobileConceptIntro" aria-label="Veylo business news introduction">
+      <div className="vbnMobileConceptIntro" aria-label="Open Orbit business news introduction">
         <div className="vbnConceptOrbit" aria-hidden="true"><span className="vbnConceptGlobe">◎</span></div>
         <div className="vbnConceptEyebrow"><span className="vbnStoryDot" /> GLOBAL BUSINESS INTELLIGENCE</div>
         <h2>Business moves.<br /><span>Stay ahead.</span></h2>
@@ -307,7 +307,7 @@ export default function VbnNewsroom({
       {articles.length > 0 && (
         <>
           <div className="vbnHeadlineStrip" aria-label="Top headlines">
-            <span className="vbnStripTag">BREAKING / VBN</span>
+            <span className="vbnStripTag">BREAKING NEWS</span>
             <div className="vbnStripScroll">
               {articles.slice(0, 8).map(article => (
                 <StoryLink article={article} className="vbnStripHeadline" key={article.id}>
@@ -460,11 +460,11 @@ export default function VbnNewsroom({
           )}
 
           <footer className="vbnNewsroomFooter">
-            <span className="vbnMastheadMark">VBN<span className="vbnMarkPeriod">.</span></span>
+            <span className="vbnMastheadMark">NEWS<span className="vbnMarkPeriod">.</span></span>
             <div>
               <strong>Reporting belongs to the original publishers.</strong>
               <p>
-                Veylo displays attributed headlines and short feed excerpts from freely
+                Open Orbit displays attributed headlines and short feed excerpts from freely
                 available sources. Select any story to read the full report from its publisher.
                 Headlines update periodically and may be delayed.
               </p>

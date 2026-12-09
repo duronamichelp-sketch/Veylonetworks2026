@@ -1944,7 +1944,7 @@ a {
 }
 
 .vbnLeadStory::after {
-  content: 'VBN';
+  content: 'NEWS';
   z-index: -1;
   position: absolute;
   right: -11px;
@@ -5748,4 +5748,18 @@ background-repeat:no-repeat!important;
  .app.veyloGuestApp .veyloGuestPerson{padding:12px!important;gap:10px!important}
  .app.veyloGuestApp .veyloGuestFollow{font-size:11px;padding:6px}
  .app.veyloGuestApp .content{padding-left:14px!important;padding-right:14px!important;padding-bottom:120px!important}
+}
+
+/* The approved dark wordmark stays legible on dark application surfaces. */
+img[src="/open-orbit-wordmark.webp"] {
+  background: #f5f7ff;
+  border-radius: 0.65rem;
+}
+
+@media (max-width: 899px) {
+  .mobileTopbarBrand img[src="/icon?v=open-orbit-logo"] {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.6rem;
+  }
 }
