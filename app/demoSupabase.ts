@@ -12,7 +12,7 @@ const oliver='00000000-0000-4000-8000-000000000007';
 const priya='00000000-0000-4000-8000-000000000008';
 const lucas='00000000-0000-4000-8000-000000000009';
 const chloe='00000000-0000-4000-8000-000000000010';
-const profile=(id:string,number:number,full_name:string,headline:string,bio:string)=>({id,member_number:number,member_code:'00-00-000'+number,full_name,headline,bio,email:'demo'+number+'@example.invalid',location:'Dublin, Ireland',avatar:'https://i.pravatar.cc/160?img='+([12,14,47,49,32,44,13,45,15,46][number-1]||12),projects:[{id:'project-'+number,title:number===1?'Guest Startup Project':headline.split(' · ')[1]||'Business Venture',role:'Founder',year:'2024',ongoing:true,description:'Illustrative business profile for Veylo guest mode.'}],created_at:now,is_verified:false});
+const profile=(id:string,number:number,full_name:string,headline:string,bio:string)=>({id,member_number:number,member_code:'00-00-000'+number,full_name,headline,bio,email:'demo'+number+'@example.invalid',location:'Dublin, Ireland',avatar:'https://i.pravatar.cc/160?img='+([12,14,47,49,32,44,13,45,15,46][number-1]||12),projects:[{id:'project-'+number,title:number===1?'Guest Startup Project':headline.split(' · ')[1]||'Business Venture',role:'Founder',year:'2024',ongoing:true,description:'Illustrative business profile for Open Orbit guest mode.'}],created_at:now,is_verified:false});
 const tables:Record<string,Row[]>={
  profiles:[profile(guest,1,'Guest Founder','Entrepreneur · Guest Preview','Exploring connections and building new ventures.'),profile(alex,2,'Alex Morgan','Founder · Apex Studio','Building tools for growing businesses.'),profile(emma,3,'Emma Collins','Creative Director · Collins Studio','Helping startups develop memorable brands.'),profile(daniel,4,'Daniel Brooks','Investor · Brooks Ventures','Backing ambitious early-stage teams.'),profile(sophie,5,'Sophie Reed','Project Lead · Northstar Digital','Digital product and project specialist.'),profile(maya,6,'Maya Patel','Founder · Bloom & Co','Building a sustainable gifting business.'),profile(oliver,7,'Oliver Hayes','Founder · Launchpad Labs','Helping early-stage teams launch faster.'),profile(priya,8,'Priya Shah','Marketing Strategist · Brightline','Helping ambitious startups find their first customers.'),profile(lucas,9,'Lucas Bennett','Product Designer · Forma','Designing useful products for growing teams.'),profile(chloe,10,'Chloe Walsh','Founder · Gatherly','Connecting independent businesses with local communities.')],
  follows:[{follower_id:guest,followed_id:alex}],
@@ -23,7 +23,7 @@ const tables:Record<string,Row[]>={
  conversations:[{id:'demo-chat-1',name:'',type:'direct',created_at:now},{id:'demo-chat-2',name:'',type:'direct',created_at:now},{id:'demo-chat-3',name:'',type:'direct',created_at:now}],
  conversation_members:[{conversation_id:'demo-chat-1',user_id:guest},{conversation_id:'demo-chat-1',user_id:emma},{conversation_id:'demo-chat-2',user_id:guest},{conversation_id:'demo-chat-2',user_id:daniel},{conversation_id:'demo-chat-3',user_id:guest},{conversation_id:'demo-chat-3',user_id:sophie}],
  messages:[
- {id:'m1',conversation_id:'demo-chat-1',sender_id:emma,content:'Hi! I saw your project on Veylo. Could we discuss a branding partnership?',created_at:'2026-10-19T09:00:00.000Z'},
+ {id:'m1',conversation_id:'demo-chat-1',sender_id:emma,content:'Hi! I saw your project on Open Orbit. Could we discuss a branding partnership?',created_at:'2026-10-19T09:00:00.000Z'},
  {id:'m2',conversation_id:'demo-chat-1',sender_id:guest,content:'Absolutely! We are preparing for launch.',created_at:'2026-10-19T09:05:00.000Z'},
  {id:'m3',conversation_id:'demo-chat-1',sender_id:emma,content:'Excellent. I can put together a proposal for your team.',created_at:'2026-10-19T09:08:00.000Z'},
  {id:'m4',conversation_id:'demo-chat-2',sender_id:daniel,content:'Our investment team is meeting startup founders this month. What stage are you at?',created_at:'2026-10-19T10:05:00.000Z'},
@@ -145,7 +145,7 @@ const demoOfficeNames=[
  ['Nova Commerce Operations','Storefront improvements and customer experience'],
  ['Fieldnote Community','Founder interviews and audience research'],
  ['Meridian Labs Team','Product experiments and growth'],
- ['Veylo Demo Collaborators','Example business networking and team coordination']
+ ['Open Orbit Demo Collaborators','Example business networking and team coordination']
 ] as const;
 demoOfficeNames.forEach(([name,description],i)=>{
  const id='demo-office-'+(i+3);

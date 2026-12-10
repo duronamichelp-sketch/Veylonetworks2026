@@ -14,7 +14,7 @@ const productionSupabase = createClient(
 );
 const supabase = productionSupabase; // Used by shared attachment helpers outside Home.
 /* =========================================================
-   VEYLO NETWORKS 1.0
+   OPEN ORBIT 1.0
 ========================================================= */
 
 type Page =
@@ -342,7 +342,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       .select('conversation_id')
       .eq('user_id', memberId);
     if (membershipError) {
-      console.error('Could not refresh Veylo inbox memberships:', membershipError);
+      console.error('Could not refresh Open Orbit inbox memberships:', membershipError);
       return;
     }
 
@@ -368,7 +368,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
     ]);
 
     if (chatsError || membersError || messagesError || readsError) {
-      console.error('Could not refresh Veylo inbox:', chatsError, membersError, messagesError, readsError);
+      console.error('Could not refresh Open Orbit inbox:', chatsError, membersError, messagesError, readsError);
       return;
     }
 
@@ -526,18 +526,18 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
         // Resolve the actual Supabase account first; profile RLS requires it.
         // Never use a member ID from local storage to authenticate.
         const { data: { user }, error: authError } = await supabase.auth.getUser();
-        if (authError) console.warn('Could not restore Veylo session:', authError.message);
+        if (authError) console.warn('Could not restore Open Orbit session:', authError.message);
         setCurrentMemberId(user?.id || '');
         setStartupProgress(18);
 
-        // Load real Veylo members from Supabase
+        // Load real Open Orbit members from Supabase
         const { data: profiles, error } = await supabase
           .from('profiles')
           .select('*')
           .order('member_number', { ascending: true });
 
         if (error) {
-          console.error('Could not load Veylo profiles:', error);
+          console.error('Could not load Open Orbit profiles:', error);
         } else if (profiles) {
           const realMembers: Member[] = profiles.map((profile) => ({
             id: profile.id,
@@ -564,7 +564,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
             .select('follower_id, followed_id');
 
           if (followError) {
-            console.error('Could not load Veylo follows:', followError);
+            console.error('Could not load Open Orbit follows:', followError);
           } else {
             setFollows((followRows || []).map((row) => ({
               followerId: row.follower_id,
@@ -628,7 +628,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
               if (officeError || membersError) {
                 console.error(
-                  'Could not load Veylo offices:',
+                  'Could not load Open Orbit offices:',
                   officeError,
                   membersError
                 );
@@ -657,7 +657,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           }
         }
       } catch (error) {
-        console.error('Veylo data could not load.', error);
+        console.error('Open Orbit data could not load.', error);
       }
 
       // Keep the animated welcome visible for at least seven seconds, but never
@@ -1105,7 +1105,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
     setAuthBusy(true);
     try {
       // The account is created in Supabase Auth; the existing database trigger
-      // creates the matching Veylo profile and permanent member code.
+      // creates the matching Open Orbit profile and permanent member code.
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -1264,7 +1264,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
       setProfileSaveMessage('Profile saved to your account. Your bio will remain after refreshing.');
     } catch (error) {
-      console.error('Could not save Veylo profile:', error);
+      console.error('Could not save Open Orbit profile:', error);
       const reason = error instanceof Error ? error.message : 'Please try again.';
       setProfileSaveMessage('Could not save profile: ' + reason);
     } finally {
@@ -1304,7 +1304,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       setNewAccountPassword('');
       setConfirmAccountPassword('');
       setShowPasswordEditor(false);
-      alert('Your Veylo password has been changed successfully.');
+      alert('Your Open Orbit password has been changed successfully.');
 
       if (isRecoveryMode) {
         setIsRecoveryMode(false);
@@ -1376,7 +1376,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           ? { ...member, avatar: savedProfile.avatar }
           : member
       ));
-      setAvatarSaveMessage('Photo saved to your Veylo profile and available on your other devices.');
+      setAvatarSaveMessage('Photo saved to your Open Orbit profile and available on your other devices.');
 
       // Remove the replaced photo from this member's storage folder only.
       if (currentAvatar && currentAvatar !== savedProfile.avatar) {
@@ -1395,7 +1395,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
         }
       }
     } catch (error) {
-      console.error('Could not save Veylo profile picture:', error);
+      console.error('Could not save Open Orbit profile picture:', error);
       setAvatarSaveMessage(
         'Picture not saved: ' +
         (error instanceof Error ? error.message : 'Please try again.')
@@ -1538,9 +1538,9 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
     try {
       await persistProjects([...currentMember.projects, project]);
       setProjectDraft({ title: '', role: '', year: '', endYear: '', ongoing: true, description: '', website: '' });
-      setProjectLinkNotice('Project saved to your Veylo profile.');
+      setProjectLinkNotice('Project saved to your Open Orbit profile.');
     } catch (error) {
-      console.error('Could not add Veylo project:', error);
+      console.error('Could not add Open Orbit project:', error);
       setProjectLinkNotice('Project not saved: ' + (error instanceof Error ? error.message : 'Try again.'));
     }
   }
@@ -1863,7 +1863,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
     const person = members.find((member) => member.memberCode === code);
 
     if (!person) {
-      alert('No member was found with that Veylo ID.');
+      alert('No member was found with that Open Orbit ID.');
       return;
     }
 
@@ -1951,7 +1951,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
             }
       ));
     } catch (error) {
-      console.error('Could not send Veylo message:', error);
+      console.error('Could not send Open Orbit message:', error);
       setConversations((current) => current.map((chat) =>
         chat.id !== conversationId ? chat : {
           ...chat,
@@ -2361,18 +2361,18 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
   if (!ready) {
     return (
-      <main className="loadingScreen veyloCinematicLoading" role="status" aria-label="Loading Veylo Networks">
+      <main className="loadingScreen veyloCinematicLoading" role="status" aria-label="Loading Open Orbit">
         <div className="veyloGalaxyBackdrop" aria-hidden="true" />
         <div className="veyloGalaxyLogo">
-          <img src="/Veylo_Networks_White_Transparent.png" alt="Veylo Networks" />
+          <img src="/open-orbit-wordmark.webp" alt="Open Orbit" />
         </div>
-        <div className="veyloRealLoading" aria-label="Veylo startup progress">
-          <div className="veyloRealLoadingTrack" role="progressbar" aria-label="Loading Veylo Networks" aria-valuemin={0} aria-valuemax={100} aria-valuenow={startupProgress}>
+        <div className="veyloRealLoading" aria-label="Open Orbit startup progress">
+          <div className="veyloRealLoadingTrack" role="progressbar" aria-label="Loading Open Orbit" aria-valuemin={0} aria-valuemax={100} aria-valuenow={startupProgress}>
             <div className="veyloRealLoadingFill" style={{width: startupProgress + '%'}} />
           </div>
           <span className="veyloRealLoadingPercent">{startupProgress}%</span>
         </div>
-        <span className="sr-only">Loading Veylo Networks</span>
+        <span className="sr-only">Loading Open Orbit</span>
       </main>
     );
   }
@@ -2386,14 +2386,14 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       <main className="authPage">
         <section className="authCard">
           <img
-            src="/Veylo_Networks_White_Transparent.png"
-            alt="Veylo Networks"
+            src="/open-orbit-wordmark.webp"
+            alt="Open Orbit"
             className="authLogo"
           />
           <span className="pill">ACCOUNT SECURITY</span>
           <h1>Reset your password</h1>
           <p className="muted">
-            Choose a new password to finish recovering your Veylo account.
+            Choose a new password to finish recovering your Open Orbit account.
           </p>
           <div className="stack">
             <input
@@ -2430,7 +2430,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                 window.history.replaceState({}, '', window.location.pathname);
               }}
             >
-              Back to Veylo
+              Back to Open Orbit
             </button>
           </div>
         </section>
@@ -2443,15 +2443,15 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       <main className="authPage">
         <section className="authCard">
           <img
-            src="/Veylo_Networks_White_Transparent.png"
-            alt="Veylo Networks"
+            src="/open-orbit-wordmark.webp"
+            alt="Open Orbit"
             className="authLogo"
           />
-          <span className="pill">VEYLO 1.0</span>
-          <h1>{authMode === 'signup' ? 'Join Veylo Networks' : 'Welcome back'}</h1>
+          <span className="pill">OPEN ORBIT 1.0</span>
+          <h1>{authMode === 'signup' ? 'Join Open Orbit' : 'Welcome back'}</h1>
           <p className="muted">
             {authMode === 'signup'
-              ? 'Create your professional Veylo account.'
+              ? 'Create your professional Open Orbit account.'
               : 'Log in with your email and password. No email link required.'}
           </p>
           <div
@@ -2529,7 +2529,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
               {authBusy
                 ? 'Please wait...'
                 : authMode === 'signup'
-                  ? 'Create Veylo Account'
+                  ? 'Create Open Orbit Account'
                   : 'Log In'}
             </button>
           </form>
@@ -2567,12 +2567,12 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       <aside className="sidebar">
         <div>
           <img
-            src="/Veylo_Networks_White_Transparent.png"
-            alt="Veylo Networks"
+            src="/open-orbit-wordmark.webp"
+            alt="Open Orbit"
             className="logo"
           />
 
-          <span className="pill">VEYLO 1.0</span>
+          <span className="pill">OPEN ORBIT 1.0</span>
 
           <nav>
             <NavButton
@@ -2614,7 +2614,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
             <NavButton icon="vbn"
               active={page === 'vbn'} onClick={() => setPage('vbn')}>
-              VBN
+              News
             </NavButton>
 
             <NavButton
@@ -2642,7 +2642,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
             <div className="sidebarMemberText">
               <strong>{currentMember.fullName}</strong>
 
-              <span>{currentMember.headline || 'Veylo Member'}</span>
+              <span>{currentMember.headline || 'Open Orbit Member'}</span>
 
               <small>{currentMember.memberCode}</small>
             </div>
@@ -2655,24 +2655,24 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       </aside>
 
       <section className="main">
-        {guestMode && <div style={{background:'#0c3153',borderBottom:'1px solid #1a6596',padding:'8px 18px',fontSize:12,color:'#93dcff',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}><strong>GUEST PREVIEW · All accounts, posts, messages and Offices are fictional.</strong><a href="/" style={{color:'#fff',fontWeight:700}}>Sign up for Veylo →</a></div>}
+        {guestMode && <div style={{background:'#0c3153',borderBottom:'1px solid #1a6596',padding:'8px 18px',fontSize:12,color:'#93dcff',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}><strong>GUEST PREVIEW · All accounts, posts, messages and Offices are fictional.</strong><a href="/" style={{color:'#fff',fontWeight:700}}>Sign up for Open Orbit →</a></div>}
         <header className="topbar">
           <div className="desktopTopbarInfo">
-            <span className="eyebrow">VEYLO NETWORKS</span>
+            <span className="eyebrow">OPEN ORBIT</span>
             <h1>{pageTitle(page)}</h1>
           </div>
 
           <div className="mobileTopbarBrand">
-            <img src="/Veylo_Networks_White_Transparent.png" alt="Veylo Networks" />
+            <img src="/icon?v=open-orbit-logo" alt="" />
             <div>
-              <span>VEYLO NETWORKS</span>
+              <span>OPEN ORBIT</span>
               <strong>{pageTitle(page)}</strong>
             </div>
           </div>
           <button
             className="mobileMoreButton"
             type="button"
-            aria-label="More Veylo options"
+            aria-label="More Open Orbit options"
             aria-controls="veylo-mobile-menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((open) => !open)}
@@ -2732,7 +2732,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
             <section className="networkColumn veyloCleanFeed">
               <div className="veyloNetworkShortcuts">
                 <div className="veyloNetworkTitle"><span className="veyloNetworkKicker">THE BUSINESS COMMUNITY</span><strong>Network<span className="veyloBluePeriod">.</span></strong><span className="veyloNetworkTagline">Ideas. People. Opportunities.</span></div>
-                <button type="button" onClick={() => setPage('vbn')}>VBN <VeyloExternalArrow /></button>
+                <button type="button" onClick={() => setPage('vbn')}>News <VeyloExternalArrow /></button>
               </div>
               <div className="glass composer veyloReferenceComposer">
                 <div className="veyloComposerEntry"><Avatar member={currentMember} /><textarea value={postText} onChange={event=>setPostText(event.target.value)} placeholder="Share an idea, update or question..." /></div>
@@ -2756,7 +2756,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
               {posts.length === 0 ? (
                 <EmptyState
-                  title="The Veylo network is ready."
+                  title="The Open Orbit network is ready."
                   text="There are no posts yet."
                 />
               ) : (
@@ -2790,7 +2790,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                           </button>
 
                           <span className="muted small">
-                            {author.headline || 'Veylo Member'}
+                            {author.headline || 'Open Orbit Member'}
                           </span>
 
                           <MemberCode code={author.memberCode} />
@@ -2803,7 +2803,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                       <div className="veyloSocialActionBar veyloEngagementActions">
                         <button type="button" className={liked ? 'likeButton liked' : 'likeButton'} onClick={() => void toggleLike(post.id)} aria-label={liked?'Unlike post':'Like post'}><svg width="15" height="15" style={{display:"block",width:15,height:15,flexShrink:0}} viewBox="0 0 24 24" fill={liked?'currentColor':'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>{post.likes.length}</span><small>Like</small></button>
                         <button type="button" onClick={() => void commentOnPost(post.id)} aria-label="Comment on post"><svg width="15" height="15" style={{display:"block",width:15,height:15,flexShrink:0}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.4a8.5 8.5 0 1 1 16.1-4.1Z"/></svg><span>{postComments.filter(c=>c.post_id===post.id).length}</span><small>Comment</small></button>
-                        <button type="button" onClick={() => { const url=window.location.origin+'/?post='+encodeURIComponent(post.id); if(navigator.share)void navigator.share({title:'Veylo Networks',url}).catch(()=>{});else if(navigator.clipboard)void navigator.clipboard.writeText(url).then(()=>alert('Post link copied'));else window.prompt('Copy link',url); }} aria-label="Share post"><svg width="15" height="15" style={{display:"block",width:15,height:15,flexShrink:0}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13 4 21 12l-8 8v-5c-6 0-9 2-11 5 0-8 3-13 11-13V4Z"/></svg><small>Share</small></button>
+                        <button type="button" onClick={() => { const url=window.location.origin+'/?post='+encodeURIComponent(post.id); if(navigator.share)void navigator.share({title:'Open Orbit',url}).catch(()=>{});else if(navigator.clipboard)void navigator.clipboard.writeText(url).then(()=>alert('Post link copied'));else window.prompt('Copy link',url); }} aria-label="Share post"><svg width="15" height="15" style={{display:"block",width:15,height:15,flexShrink:0}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13 4 21 12l-8 8v-5c-6 0-9 2-11 5 0-8 3-13 11-13V4Z"/></svg><small>Share</small></button>
                         <button type="button" className={postSaves.includes(post.id)?'isSaved':''} onClick={() => void togglePostSave(post.id)} aria-label={postSaves.includes(post.id)?'Unsave post':'Save post'}><svg width="15" height="15" style={{display:"block",width:15,height:15,flexShrink:0}} viewBox="0 0 24 24" fill={postSaves.includes(post.id)?'currentColor':'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg><small>{postSaves.includes(post.id)?'Saved':'Save'}</small></button>
                       </div>
                     </article>
@@ -2813,11 +2813,11 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
             </section>
             <aside className="veyloDesktopActivityRail" aria-label="Network quick access">
               <section className="veyloDesktopRailCard">
-                <div className="veyloDesktopRailHeading"><h3>People on Veylo</h3><button type="button" onClick={() => setPage('people')}>View all →</button></div>
+                <div className="veyloDesktopRailHeading"><h3>People on Open Orbit</h3><button type="button" onClick={() => setPage('people')}>View all →</button></div>
                 {members.filter(member => member.id !== currentMember.id).slice(0,5).map(member => (
                   <button className="veyloDesktopPerson" type="button" key={member.id} onClick={() => openMemberProfile(member)}>
                     <Avatar member={member} />
-                    <span><strong>{member.fullName}</strong><small>{member.headline || 'Veylo member'}</small></span>
+                    <span><strong>{member.fullName}</strong><small>{member.headline || 'Open Orbit member'}</small></span>
                     <span className="veyloDesktopPersonArrow">↗</span>
                   </button>
                 ))}
@@ -2829,9 +2829,9 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                 <button className="veyloDesktopRailLink" type="button" onClick={() => setPage('messages')}><span className="veyloDesktopRailIcon purple">◈</span><span><strong>Chats</strong><small>{unreadCount ? unreadCount + ' unread messages' : 'Connect with your network'}</small></span><span>↗</span></button>
               </section>
               <section className="veyloDesktopRailCard">
-                <div className="veyloDesktopRailHeading"><h3>Veylo Business News</h3><button type="button" onClick={() => setPage('vbn')}>Explore →</button></div>
+                <div className="veyloDesktopRailHeading"><h3>Open Orbit Business News</h3><button type="button" onClick={() => setPage('vbn')}>Explore →</button></div>
                 <p className="veyloDesktopRailEmpty">Business news, startup ideas and opportunities in one place.</p>
-                <button className="veyloDesktopRailCta" type="button" onClick={() => setPage('vbn')}>Explore VBN <span>↗</span></button>
+                <button className="veyloDesktopRailCta" type="button" onClick={() => setPage('vbn')}>Explore news <span>↗</span></button>
               </section>
             </aside>
             </div>
@@ -2850,7 +2850,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                     const isAuthor=post?.memberId===comment.user_id;
                     return <article className="veyloCommentItem" key={comment.id}>
                       <div className="veyloCommentAvatar">{author?<Avatar member={author}/>:<span>V</span>}</div>
-                      <div className="veyloCommentBody"><div className="veyloCommentName"><strong>{author?.fullName||'Veylo member'}</strong>{isAuthor&&<span className="veyloCommentAuthorTag">Author</span>}</div><p>{comment.content}</p><button type="button" className="veyloCommentReply" onClick={()=>{setCommentReplyTo({id:comment.id,name:author?.fullName||'member'});}}>Reply</button></div>
+                      <div className="veyloCommentBody"><div className="veyloCommentName"><strong>{author?.fullName||'Open Orbit member'}</strong>{isAuthor&&<span className="veyloCommentAuthorTag">Author</span>}</div><p>{comment.content}</p><button type="button" className="veyloCommentReply" onClick={()=>{setCommentReplyTo({id:comment.id,name:author?.fullName||'member'});}}>Reply</button></div>
                       <button type="button" className={'veyloCommentHeart'+(commentLikedIds.includes(comment.id)?' liked':'')} aria-label={commentLikedIds.includes(comment.id)?'Unlike comment':'Like comment'} onClick={()=>setCommentLikedIds(old=>old.includes(comment.id)?old.filter(id=>id!==comment.id):[...old,comment.id])}>♡</button>
                     </article>
                   })}
@@ -2875,20 +2875,20 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
               <section className="glass searchPanel">
                 <input
                   className="field"
-                  placeholder="Search name, profession, location or Veylo ID..."
+                  placeholder="Search name, profession, location or Open Orbit ID..."
                   value={peopleSearch}
                   onChange={(event) => setPeopleSearch(event.target.value)}
                 />
 
                 <p className="muted small">
-                  Veylo member IDs use the format 00-00-0001.
+                  Open Orbit member IDs use the format 00-00-0001.
                 </p>
               </section>
 
               {filteredPeople.length === 0 ? (
                 <EmptyState
                   title="No other members yet."
-                  text="New Veylo members will appear here once they join."
+                  text="New Open Orbit members will appear here once they join."
                 />
               ) : (
                 <div className="peopleGrid">
@@ -2916,10 +2916,10 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                 <Avatar member={viewedMember} large />
 
                 <div>
-                  <h2 className="veyloVerifiedName">{viewedMember.fullName}{viewedMember.isVerified && <span className="veyloVerifiedBadge" title="Veylo Verified" aria-label="Veylo Verified">✓</span>}</h2>
+                  <h2 className="veyloVerifiedName">{viewedMember.fullName}{viewedMember.isVerified && <span className="veyloVerifiedBadge" title="Open Orbit Verified" aria-label="Open Orbit Verified">✓</span>}</h2>
 
                   <p className="profileHeadline">
-                    {viewedMember.headline || 'Veylo Member'}
+                    {viewedMember.headline || 'Open Orbit Member'}
                   </p>
 
                   <div className="profileMetadata">
@@ -3010,7 +3010,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           {page === 'messages' && (
             <div className="twoColumnLayout mobileConversationLayout" data-mobile-view={selectedConversation ? 'detail' : 'list'}>
               <aside className="glass panel mobileConversationList veyloChatInbox">
-                <div className="veyloChatInboxHeader"><div><span className="eyebrow">VEYLO NETWORKS</span><h2>Messages<span>.</span></h2></div></div>
+                <div className="veyloChatInboxHeader"><div><span className="eyebrow">OPEN ORBIT</span><h2>Messages<span>.</span></h2></div></div>
                 <div className="veyloChatSearch"><span aria-hidden="true">⌕</span><input aria-label="Search conversations" placeholder="Search conversations..." value={chatSearch} onChange={e=>setChatSearch(e.target.value)} /><button type="button" title="New group" onClick={()=>setChatNewGroupOpen(v=>!v)}>☷</button></div>
                 <div className="veyloChatFilters">{(['all','unread','groups','pinned'] as const).map(filter=><button type="button" key={filter} className={chatFilter===filter?'active':''} onClick={()=>setChatFilter(filter)}>{filter.charAt(0).toUpperCase()+filter.slice(1)}{filter==='unread'&&unreadCount>0?<span>{unreadCount>99?'99+':unreadCount}</span>:null}</button>)}</div>
                 {chatNewGroupOpen&&<div className="veyloChatGroupForm"><input className="field" placeholder="Group name" value={groupName} onChange={e=>setGroupName(e.target.value)}/><button className="primary" onClick={()=>{void createGroup();setChatNewGroupOpen(false);}}>Create Group</button></div>}
@@ -3039,7 +3039,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                 {visibleConversations.length===0&&<div className="mobileListEmpty">No conversations yet. <button type="button" className="secondary" onClick={()=>setPage('people')}>Find people</button></div>}
                 </div>
                 <button type="button" className="veyloChatFloatingNew" aria-label="New message" onClick={()=>setChatComposeOpen(true)}>＋</button>
-                {chatComposeOpen&&<div className="veyloChatComposeShade" onClick={()=>setChatComposeOpen(false)}><div className="veyloChatComposeSheet" onClick={e=>e.stopPropagation()}><div className="veyloChatComposeTitle"><strong>New Message</strong><button type="button" aria-label="Close" onClick={()=>setChatComposeOpen(false)}>×</button></div><input className="field" placeholder="Search people..." value={chatSearch} onChange={e=>setChatSearch(e.target.value)}/><div className="veyloChatComposePeople">{members.filter(m=>m.id!==currentMember.id&&m.fullName.toLowerCase().includes(chatSearch.toLowerCase())).slice(0,20).map(m=><button type="button" key={m.id} onClick={()=>{setChatComposeOpen(false);setPage('people');setPeopleSearch(m.fullName);}}><Avatar member={m}/><span><strong>{m.fullName}</strong><small>{m.headline||'Veylo member'}</small></span><span>→</span></button>)}</div><button className="primary full" type="button" onClick={()=>{setChatComposeOpen(false);setChatNewGroupOpen(true);}}>＋ New Group</button></div></div>}
+                {chatComposeOpen&&<div className="veyloChatComposeShade" onClick={()=>setChatComposeOpen(false)}><div className="veyloChatComposeSheet" onClick={e=>e.stopPropagation()}><div className="veyloChatComposeTitle"><strong>New Message</strong><button type="button" aria-label="Close" onClick={()=>setChatComposeOpen(false)}>×</button></div><input className="field" placeholder="Search people..." value={chatSearch} onChange={e=>setChatSearch(e.target.value)}/><div className="veyloChatComposePeople">{members.filter(m=>m.id!==currentMember.id&&m.fullName.toLowerCase().includes(chatSearch.toLowerCase())).slice(0,20).map(m=><button type="button" key={m.id} onClick={()=>{setChatComposeOpen(false);setPage('people');setPeopleSearch(m.fullName);}}><Avatar member={m}/><span><strong>{m.fullName}</strong><small>{m.headline||'Open Orbit member'}</small></span><span>→</span></button>)}</div><button className="primary full" type="button" onClick={()=>{setChatComposeOpen(false);setChatNewGroupOpen(true);}}>＋ New Group</button></div></div>}
               </aside>
 
               <section className="glass chatPanel">
@@ -3080,7 +3080,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                         <div className="inlineForm">
                           <input
                             className="field smallField"
-                            placeholder="Veylo ID"
+                            placeholder="Open Orbit ID"
                             value={groupInviteCode}
                             onChange={(event) =>
                               setGroupInviteCode(event.target.value)
@@ -3199,7 +3199,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           {page === 'offices' && officeWelcomeOpen && !officeWelcomeDismissed && (
                   <div className="veyloOfficeWelcomeOverlay" role="dialog" aria-modal="true" aria-label="Welcome to office">
                     <div className="veyloOfficeWelcomeCard">
-                      <span className="eyebrow">VEYLO NETWORKS • OFFICES</span>
+                      <span className="eyebrow">OPEN ORBIT • OFFICES</span>
                       <h2>Welcome, {currentMember.fullName.trim().split(/\s+/).filter(Boolean)[0]?.replace(/^./, letter => letter.toLocaleUpperCase()) || 'there'}.</h2>
                       <p>Your projects await.</p>
                       <button type="button" className="veyloOfficeEnterButton" onClick={()=>{setOfficeWelcomeDismissed(true);setOfficeWelcomeOpen(false);}}>Enter Offices <span aria-hidden="true">→</span></button>
@@ -3478,7 +3478,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                   <div>
                     <span className="eyebrow">PERSONAL PROFILE</span>
 
-                    <h2 className="veyloVerifiedName">{currentMember.fullName}{currentMember.isVerified && <span className="veyloVerifiedBadge" title="Veylo Verified" aria-label="Veylo Verified">✓</span>}</h2>
+                    <h2 className="veyloVerifiedName">{currentMember.fullName}{currentMember.isVerified && <span className="veyloVerifiedBadge" title="Open Orbit Verified" aria-label="Open Orbit Verified">✓</span>}</h2>
 
                     <MemberCode code={currentMember.memberCode} larger />
 
@@ -3540,7 +3540,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                   />
                 </label>
                 <p className="muted small avatarHelperText">
-                  JPG, PNG or WebP, up to 5 MB. Your picture is visible to Veylo members.
+                  JPG, PNG or WebP, up to 5 MB. Your picture is visible to Open Orbit members.
                 </p>
                 {avatarSaveMessage && (
                   <p className="profileSaveNotice" role="status" aria-live="polite">
@@ -3596,7 +3596,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                   <FieldLabel label="Bio">
                     <textarea
                       className="field bioInput"
-                      placeholder="Tell the Veylo network about yourself..."
+                      placeholder="Tell the Open Orbit network about yourself..."
                       value={profileDraft.bio}
                       onChange={(event) =>
                         setProfileDraft((current) => ({
@@ -3626,7 +3626,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                   >
                     <h3 style={{ margin: '0 0 8px' }}>Account Security</h3>
                     <p className="muted small">
-                      Change your Veylo login password. Your profile and projects will be kept.
+                      Change your Open Orbit login password. Your profile and projects will be kept.
                     </p>
                     {showPasswordEditor ? (
                       <div className="stack" style={{ marginTop: '14px' }}>
@@ -3853,12 +3853,12 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           {page === 'coming' && (
             <>
               <section className="glass comingHero">
-                <span className="pill">VEYLO ROADMAP</span>
+                <span className="pill">OPEN ORBIT ROADMAP</span>
 
-                <h2>What&apos;s next for Veylo</h2>
+                <h2>What&apos;s next for Open Orbit</h2>
 
                 <p className="muted">
-                  Veylo 1.0 establishes the core professional network, VBN and
+                  Open Orbit 1.0 establishes the core professional network, business news and
                   internal business offices.
                 </p>
               </section>
@@ -3871,7 +3871,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
                 <ComingCard
                   title="Verified Points"
-                  text="A verified reputation and contribution system across Veylo."
+                  text="A verified reputation and contribution system across Open Orbit."
                 />
 
                 <ComingCard
@@ -3885,7 +3885,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                 />
 
                 <ComingCard
-                  title="Veylo Intelligence"
+                  title="Open Orbit Intelligence"
                   text="Business discovery, matching and intelligent network tools."
                 />
 
@@ -3910,12 +3910,12 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
                 />
 
                 <ComingCard
-                  title="Veylo CRM"
+                  title="Open Orbit CRM"
                   text="Track leads, clients, conversations, deal stages, follow-ups and business relationships."
                 />
 
                 <ComingCard
-                  title="Veylo AI Business Assistant"
+                  title="Open Orbit AI Business Assistant"
                   text="Draft proposals, research businesses, summarise meetings and help manage everyday business workflows."
                 />
 
@@ -3950,7 +3950,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
       </section>
 
       {officeUndo && <div className="veyloOfficeUndoToast" role="status"><span>{officeUndo.kind === 'task' ? 'Task' : 'Note'} deleted</span><button type="button" onClick={() => void undoOfficeDelete()}>Undo</button></div>}
-      <nav className="mobileBottomNav" aria-label="Veylo mobile navigation">
+      <nav className="mobileBottomNav" aria-label="Open Orbit mobile navigation">
         {mobileNavPosition !== 'bottom' && <button type="button"
           className="veyloNavCollapse"
           aria-label={mobileNavCollapsed ? 'Show navigation' : 'Hide navigation'}
@@ -4206,7 +4206,7 @@ function pageTitle(page: Page) {
 
     offices: 'Internal Offices',
 
-    vbn: 'Veylo Business News',
+    vbn: 'Open Orbit Business News',
 
     profile: 'My Profile',
 
