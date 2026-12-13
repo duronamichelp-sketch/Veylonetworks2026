@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import VolkrynFooter from './VolkrynFooter';
 
 const siteUrl = "https://veylonetworks2026.vercel.app";
 
@@ -49,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<VolkrynFooter /></body>
     </html>
   );
 }

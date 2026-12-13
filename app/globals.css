@@ -5763,3 +5763,7 @@ img[src="/open-orbit-wordmark.webp"] {
     border-radius: 0.6rem;
   }
 }
+
+/* Company attribution; non-interactive and excluded from print output. */
+.volkryn-credit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px 24px;font-size:11px;line-height:1.4;color:#a4aebc;text-align:center;clear:both;position:relative}
+@media print{.volkryn-credit{display:none!important}}
