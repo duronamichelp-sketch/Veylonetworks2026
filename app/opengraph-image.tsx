@@ -1,8 +1,7 @@
 import { ImageResponse } from 'next/server';
-import { OPEN_ORBIT_LOGO } from './open-orbit-home-image';
 
 export const runtime = 'edge';
-export const alt = 'Open Orbit — Meet beyond your usual circle.';
+export const alt = 'Open Headway — Progress through connection.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -34,13 +33,7 @@ export default function OpenGraphImage() {
             background: 'linear-gradient(90deg, #0458ed, #00bff3)',
           }}
         />
-        <img
-          src={OPEN_ORBIT_LOGO}
-          alt="Open Orbit"
-          width={820}
-          height={273}
-          style={{ backgroundColor: '#f5f7ff', borderRadius: 28 }}
-        />
+        <div style={{display:'flex',fontSize:92,fontWeight:700,color:'#eaf4ff'}}>Open Headway</div>
         <div
           style={{
             display: 'flex',
@@ -50,7 +43,7 @@ export default function OpenGraphImage() {
             marginTop: 12,
           }}
         >
-          Meet beyond your usual circle.
+          Progress through connection.
         </div>
         <div
           style={{
