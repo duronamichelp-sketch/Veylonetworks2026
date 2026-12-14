@@ -262,9 +262,9 @@ export default function VbnNewsroom({
   const visibleLower = moreVisible ? lowerStories : lowerStories.slice(0, 14);
 
   return (
-    <section className="vbnNewsroom" aria-label="Open Orbit Business News">
+    <section className="vbnNewsroom" aria-label="Open Headway Business News">
       <div className="vbnReferenceMobile">
-        <div className="vbnRefTop"><div className="vbnRefIdentity"><span className="vbnRefLogo">O<span>.</span></span><div><strong>OPEN ORBIT <em>BUSINESS NEWS</em></strong><small>THE FOUNDER&apos;S EDGE</small></div></div><button aria-label="Refresh news" type="button" onClick={onRefresh} disabled={loading}>↻</button></div>
+        <div className="vbnRefTop"><div className="vbnRefIdentity"><span className="vbnRefLogo">O<span>.</span></span><div><strong>OPEN HEADWAY <em>BUSINESS NEWS</em></strong><small>THE FOUNDER&apos;S EDGE</small></div></div><button aria-label="Refresh news" type="button" onClick={onRefresh} disabled={loading}>↻</button></div>
         <div className="vbnRefBanner"><div className="vbnRefHalo" aria-hidden="true">◎</div><span className="vbnRefOverline">◉ LIVE GLOBAL BRIEFING</span><h2>Know what&apos;s next<span>.</span></h2><p>Ideas. Markets. Opportunities.<br/>Everything moving business forward.</p><div className="vbnRefBannerBottom"><span>BUSINESS NEWS</span><span>GLOBAL COVERAGE <VbnExternalArrow /></span></div></div>
         <div className="vbnRefTopicRail" aria-label="News categories">{TOPICS.map(topic=><button type="button" key={topic} className={activeTopic===topic?'selected':''} onClick={()=>{setActiveTopic(topic);setSearch('');setMoreVisible(false)}}>{topic}</button>)}</div>
         <div className="vbnRefSectionTitle"><div><small>YOUR DAILY BRIEFING</small><h3>Top Stories <VbnExternalArrow /></h3></div><button type="button" onClick={onRefresh} disabled={loading}>{loading?'Updating':'Refresh ↻'}</button></div>
@@ -274,14 +274,14 @@ export default function VbnNewsroom({
         <div className="vbnRefSectionTitle vbnRefLatestTitle"><div><small>THE WORLD IN MOTION</small><h3>Latest News <VbnExternalArrow /></h3></div></div>
         <div className="vbnRefLatest">{[...latest,...deskPool].slice(0,moreVisible?30:8).map(article=><StoryLink article={article} key={article.id} className="vbnRefLatestRow"><div><small>{article.category||'NEWS'} · {relativeDate(article.publishedAt)}</small><strong>{article.title}</strong><span>{article.source} <VbnExternalArrow /></span></div>{article.imageUrl&&<img src={article.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>}</StoryLink>)}</div>
         {filtered.length>11&&!moreVisible&&<button className="vbnRefMore" type="button" onClick={()=>setMoreVisible(true)}>EXPLORE MORE STORIES ↓</button>}
-        <div className="vbnRefFooter">OPEN ORBIT BUSINESS NEWS <span>NETWORKING · NEWS · PROGRESSION · VISION</span></div>
+        <div className="vbnRefFooter">OPEN HEADWAY BUSINESS NEWS <span>NETWORKING · NEWS · PROGRESSION · VISION</span></div>
       </div>
       <header className="vbnNewsroomHeader">
         <div className="vbnNewsroomBrand">
           <div className="vbnMastheadMark">NEWS<span className="vbnMarkPeriod">.</span></div>
-          <span className="vbnMobileBrandText">Open Orbit Business News</span>
+          <span className="vbnMobileBrandText">Open Headway Business News</span>
           <div>
-            <span className="vbnKicker">OPEN ORBIT / NEWSROOM</span>
+            <span className="vbnKicker">OPEN HEADWAY / NEWSROOM</span>
             <h1>{activeTopic === 'Startups' ? 'The founder’s briefing.' : 'Business. Markets. The World.'}</h1>
             <p>{activeTopic === 'Startups' ? 'Ideas, founders, funding rounds and the next generation of businesses.' : 'Your briefing on global business, technology and the stories shaping our world.'}</p>
           </div>
@@ -295,7 +295,7 @@ export default function VbnNewsroom({
         </div>
       </header>
 
-      <div className="vbnMobileConceptIntro" aria-label="Open Orbit business news introduction">
+      <div className="vbnMobileConceptIntro" aria-label="Open Headway business news introduction">
         <div className="vbnConceptOrbit" aria-hidden="true"><span className="vbnConceptGlobe">◎</span></div>
         <div className="vbnConceptEyebrow"><span className="vbnStoryDot" /> GLOBAL BUSINESS INTELLIGENCE</div>
         <h2>Business moves.<br /><span>Stay ahead.</span></h2>
@@ -464,7 +464,7 @@ export default function VbnNewsroom({
             <div>
               <strong>Reporting belongs to the original publishers.</strong>
               <p>
-                Open Orbit displays attributed headlines and short feed excerpts from freely
+                Open Headway displays attributed headlines and short feed excerpts from freely
                 available sources. Select any story to read the full report from its publisher.
                 Headlines update periodically and may be delayed.
               </p>
