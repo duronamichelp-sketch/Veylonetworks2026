@@ -2372,6 +2372,7 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           </div>
           <span className="veyloRealLoadingPercent">{startupProgress}%</span>
         </div>
+        <div className="openOrbitStartupCredit"><span>Brought to you by</span><img src="/volkryn-systems.webp" alt="Volkryn Systems" width={120} height={55} /></div>
         <span className="sr-only">Loading Open Orbit</span>
       </main>
     );
