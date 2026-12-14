@@ -5767,3 +5767,11 @@ img[src="/open-orbit-wordmark.webp"] {
 /* Company attribution; non-interactive and excluded from print output. */
 .volkryn-credit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px 24px;font-size:11px;line-height:1.4;color:#a4aebc;text-align:center;clear:both;position:relative}
 @media print{.volkryn-credit{display:none!important}}
+
+/* Open Orbit startup branding */
+.veyloCinematicLoading:has(.veyloGalaxyBackdrop) .veyloGalaxyBackdrop{background-image:radial-gradient(ellipse at 50% 42%,#12355a 0%,#071426 36%,#020611 78%)!important; background-color:#020611!important;}
+.veyloCinematicLoading:has(.veyloGalaxyBackdrop) .veyloGalaxyBackdrop::before{content:""!important;display:block!important;position:absolute;inset:0;background:radial-gradient(circle,#b2d8ff 0.6px,transparent 1px) 0 0/71px 83px,radial-gradient(circle,#6488b8 .5px,transparent 1px) 29px 13px/107px 127px!important;opacity:.32;pointer-events:none}
+.veyloCinematicLoading:has(.veyloGalaxyBackdrop) .veyloGalaxyBackdrop::after{content:""!important;display:block!important;position:absolute;left:50%;top:43%;width:min(90vw,540px);aspect-ratio:1;border:1px solid rgba(115,188,255,.25);border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg) scaleY(.55);background:none!important;box-shadow:0 0 32px rgba(34,130,255,.12);pointer-events:none}
+.openOrbitStartupCredit{position:absolute;z-index:10;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#e2e8f0;font-size:12px;font-weight:600;white-space:nowrap;line-height:1.5}
+.openOrbitStartupCredit img{display:block;width:120px;height:auto;max-height:55px;object-fit:contain;background:#fff;border-radius:6px;padding:4px;box-sizing:border-box}
+@media(max-height:480px){.openOrbitStartupCredit{bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:3px;font-size:10px}.openOrbitStartupCredit img{width:85px;max-height:35px}}
