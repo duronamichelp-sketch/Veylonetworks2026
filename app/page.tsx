@@ -151,7 +151,6 @@ const STORAGE = {
 export default function Home({ guestMode = false }: { guestMode?: boolean } = {}) {
   const supabase = guestMode ? demoSupabase : productionSupabase;
   const [ready, setReady] = useState(false);
-  const [startupProgress, setStartupProgress] = useState(4);
 
   const [page, setPage] = useState<Page>('network');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -520,7 +519,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
   }, []);
 
   useEffect(() => {
-    const loadingStartedAt = Date.now();
     async function loadVeyloData() {
       try {
         // Resolve the actual Supabase account first; profile RLS requires it.
@@ -528,7 +526,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
         const { data: { user }, error: authError } = await supabase.auth.getUser();
         if (authError) console.warn('Could not restore Open Orbit session:', authError.message);
         setCurrentMemberId(user?.id || '');
-        setStartupProgress(18);
 
         // Load real Open Orbit members from Supabase
         const { data: profiles, error } = await supabase
@@ -557,7 +554,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           setMembers(realMembers);
         }
 
-        setStartupProgress(36);
         if (user) {
           const { data: followRows, error: followError } = await supabase
             .from('follows')
@@ -573,7 +569,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           }
         }
 
-        setStartupProgress(48);
         // Keep these local for now
         const storedPosts = guestMode ? null : localStorage.getItem(STORAGE.posts);
 
@@ -588,7 +583,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           attachmentType: p.attachment_type || undefined,
         })), ...localPosts.filter(p => !(remotePosts || []).some(r => r.id === p.id))]);
 
-        setStartupProgress(68);
         if (user) {
           await refreshInbox(user.id, (profiles || []).map((profile) => ({
             id: profile.id,
@@ -596,7 +590,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
           })));
         }
 
-        setStartupProgress(83);
         if (user) {
           const { data: officeMemberRows, error: officeMemberError } =
             await supabase
@@ -660,12 +653,6 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
         console.error('Open Orbit data could not load.', error);
       }
 
-      // Keep the animated welcome visible for at least seven seconds, but never
-      // dismiss it before the real startup work has completed.
-      setStartupProgress(96);
-      const remaining = guestMode ? 0 : Math.max(0, 7000 - (Date.now() - loadingStartedAt));
-      if (remaining > 0) await new Promise<void>(resolve => window.setTimeout(resolve, remaining));
-      setStartupProgress(100);
       setReady(true);
     }
 
@@ -2361,18 +2348,22 @@ export default function Home({ guestMode = false }: { guestMode?: boolean } = {}
 
   if (!ready) {
     return (
-      <main className="loadingScreen veyloCinematicLoading" role="status" aria-label="Loading Open Orbit">
-        <div className="veyloGalaxyBackdrop" aria-hidden="true" />
-        <div className="veyloGalaxyLogo">
-          <img src="/open-orbit-wordmark.webp" alt="Open Orbit" />
-        </div>
-        <div className="veyloRealLoading" aria-label="Open Orbit startup progress">
-          <div className="veyloRealLoadingTrack" role="progressbar" aria-label="Loading Open Orbit" aria-valuemin={0} aria-valuemax={100} aria-valuenow={startupProgress}>
-            <div className="veyloRealLoadingFill" style={{width: startupProgress + '%'}} />
+      <main className="openOrbitSplash">
+        <div className="openOrbitSplashContent">
+          <img
+            className="openOrbitSplashWordmark"
+            src="/open-orbit-wordmark.webp"
+            alt="Open Orbit"
+            width={2048}
+            height={682}
+            fetchPriority="high"
+          />
+          <p className="openOrbitSplashTagline">Meet beyond your usual circle.</p>
+          <div className="openOrbitSplashStatus" role="status">
+            <span className="openOrbitSplashTrack" aria-hidden="true" />
+            <span>Loading your network</span>
           </div>
-          <span className="veyloRealLoadingPercent">{startupProgress}%</span>
         </div>
-        <span className="sr-only">Loading Open Orbit</span>
       </main>
     );
   }
