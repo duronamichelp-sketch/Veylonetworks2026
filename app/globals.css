@@ -5751,13 +5751,13 @@ background-repeat:no-repeat!important;
 }
 
 /* The approved dark wordmark stays legible on dark application surfaces. */
-img[src="/open-orbit-wordmark.webp"] {
+img[src="/open-headway-wordmark.svg"] {
   background: #f5f7ff;
   border-radius: 0.65rem;
 }
 
 @media (max-width: 899px) {
-  .mobileTopbarBrand img[src="/icon?v=open-orbit-logo"] {
+  .mobileTopbarBrand img[src="/icon?v=open-headway-logo"] {
     width: 38px;
     height: 38px;
     border-radius: 0.6rem;
@@ -5768,7 +5768,7 @@ img[src="/open-orbit-wordmark.webp"] {
 .volkryn-credit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px 24px;font-size:11px;line-height:1.4;color:#a4aebc;text-align:center;clear:both;position:relative}
 @media print{.volkryn-credit{display:none!important}}
 
-/* Open Orbit startup branding */
+/* Open Headway startup branding */
 .veyloCinematicLoading:has(.veyloGalaxyBackdrop) .veyloGalaxyBackdrop{background-image:radial-gradient(ellipse at 50% 42%,#12355a 0%,#071426 36%,#020611 78%)!important; background-color:#020611!important;}
 .veyloCinematicLoading:has(.veyloGalaxyBackdrop) .veyloGalaxyBackdrop::before{content:""!important;display:block!important;position:absolute;inset:0;background:radial-gradient(circle,#b2d8ff 0.6px,transparent 1px) 0 0/71px 83px,radial-gradient(circle,#6488b8 .5px,transparent 1px) 29px 13px/107px 127px!important;opacity:.32;pointer-events:none}
 .veyloCinematicLoading:has(.veyloGalaxyBackdrop) .veyloGalaxyBackdrop::after{content:""!important;display:block!important;position:absolute;left:50%;top:43%;width:min(90vw,540px);aspect-ratio:1;border:1px solid rgba(115,188,255,.25);border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg) scaleY(.55);background:none!important;box-shadow:0 0 32px rgba(34,130,255,.12);pointer-events:none}
